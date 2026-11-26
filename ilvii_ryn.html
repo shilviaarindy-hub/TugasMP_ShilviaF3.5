@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ilvi AI | Future of Intelligence</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #070b18;
+    --card: #111a30;
+    --text: #ffffff;
+    --muted: #9ba9c2;
+    --purple: #7565ff;
+    --blue: #4e8cff;
+    --border: rgba(255,255,255,0.09);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    transition: .3s;
+}
+
+body.light {
+    --bg: #f4f6ff;
+    --card: #ffffff;
+    --text: #10172c;
+    --muted: #65718a;
+    --border: rgba(20,30,60,0.12);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(7,11,24,.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+}
+
+body.light header {
+    background: rgba(255,255,255,.88);
+}
+
+.navbar {
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: var(--text);
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--purple);
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.icon-button {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.menu-button {
+    display: none;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 690px;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 55px;
+    padding-top: 65px;
+    padding-bottom: 80px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 17px;
+    border-radius: 50px;
+    background: rgba(117,101,255,.14);
+    color: #aaa0ff;
+    border: 1px solid rgba(117,101,255,.3);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.badge span {
+    width: 8px;
+    height: 8px;
+    background: #8a7aff;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #7565ff;
+}
+
+.hero h1 {
+    font-size: clamp(43px, 5.3vw, 68px);
+    line-height: 1.13;
+    letter-spacing: -3px;
+    margin: 28px 0;
+    font-weight: 800;
+}
+
+.gradient-text {
+    background: linear-gradient(100deg,#9184ff,#568fff,#b38aff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 540px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 15px 25px;
+    border-radius: 13px;
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+.btn-primary {
+    background: linear-gradient(110deg,#7565ff,#5144df);
+    color: white;
+    box-shadow: 0 10px 35px rgba(117,101,255,.3);
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+/* AI CARD */
+
+.ai-container {
+    position: relative;
+    padding: 12px;
+    border-radius: 28px;
+    background: linear-gradient(140deg,#6555ff,#253c75,#9b4cff);
+    box-shadow: 0 0 70px rgba(104,79,255,.2);
+}
+
+.ai-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 28px;
+    position: relative;
+    z-index: 2;
+}
+
+.ai-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.ai-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 17px;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    background: linear-gradient(140deg,#7565ff,#4934ca);
+}
+
+.ai-header h3 {
+    font-size: 19px;
+}
+
+.ai-header p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.online {
+    margin-left: auto;
+    color: #35d995;
+    font-size: 12px;
+}
+
+.message {
+    padding: 18px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.message.ai {
+    background: rgba(255,255,255,.06);
+    color: var(--muted);
+}
+
+.message.user {
+    background: linear-gradient(120deg,#4940b7,#5145df);
+    margin-left: 30px;
+}
+
+.ai-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 25px;
+    padding-top: 20px;
+    color: var(--muted);
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    padding-bottom: 100px;
+}
+
+.stat-card {
+    text-align: center;
+    background: var(--card);
+    padding: 28px 15px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    color: #8b80ff;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+/* SECTION */
+
+.section {
+    padding: 100px 0;
+}
+
+.features-section {
+    background: rgba(255,255,255,.025);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 55px;
+}
+
+.section-label {
+    color: #9184ff;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: clamp(32px,4vw,46px);
+    letter-spacing: -1.5px;
+    margin: 15px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* FEATURES */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 32px;
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: #7565ff;
+    box-shadow: 0 15px 40px rgba(117,101,255,.1);
+}
+
+.feature-icon {
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    font-size: 28px;
+    margin-bottom: 27px;
+    background: rgba(117,101,255,.18);
+}
+
+.feature-card h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* PRICING */
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.price-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 32px;
+    transition: .3s;
+}
+
+.price-card:hover {
+    transform: translateY(-7px);
+}
+
+.price-card.popular {
+    border: 2px solid #7565ff;
+    box-shadow: 0 10px 40px rgba(117,101,255,.15);
+}
+
+.popular-label {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    background: #6555ed;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.price-card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.price-card > p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.price {
+    font-size: 32px;
+    font-weight: 800;
+    margin: 30px 0;
+}
+
+.price small {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.price-card ul {
+    list-style: none;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 3;
+    margin-bottom: 25px;
+}
+
+.price-card li::first-letter {
+    color: #45d9a1;
+}
+
+.price-button {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #7565ff;
+    color: #a99fff;
+    font-weight: 700;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.price-button:hover {
+    background: #6555ed;
+    color: white;
+}
+
+/* CTA */
+
+.cta {
+    padding: 65px 35px;
+    border-radius: 28px;
+    text-align: center;
+    background: linear-gradient(120deg,#342b8e,#4a3eb8,#273d83);
+    margin-bottom: 100px;
+}
+
+.cta h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: #d1d0ff;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.cta .btn {
+    background: white;
+    color: #4435b5;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    background: var(--card);
+    padding: 65px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 50px;
+}
+
+.footer-description {
+    max-width: 380px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-top: 15px;
+}
+
+footer h3 {
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+footer .footer-link {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+footer a:hover {
+    color: #9184ff;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid var(--border);
+    padding-top: 25px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 5%;
+        width: 90%;
+        padding: 20px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 50px;
+        padding-top: 70px;
+    }
+
+    .hero h1 {
+        font-size: 49px;
+    }
+
+    .feature-grid,
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-grid > div:first-child {
+        grid-column: 1/-1;
+    }
+}
+
+@media(max-width:500px) {
+
+    .container {
+        width: 90%;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+        letter-spacing: -2px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat-card h2 {
+        font-size: 22px;
+    }
+
+    .stat-card p {
+        font-size: 10px;
+    }
+
+    .ai-card {
+        padding: 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid > div:first-child {
+        grid-column: auto;
+    }
+
+    .cta h2 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+<nav class="navbar container">
+
+    <a href="#home" class="logo">
+        Ilvi<span>AI.</span>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home">Beranda</a>
+        <a href="#features">Fitur</a>
+        <a href="#pricing">Harga</a>
+        <a href="#contact">Kontak</a>
+    </div>
+
+    <div class="nav-buttons">
+        <button class="icon-button" id="themeButton">☀️</button>
+        <button class="icon-button menu-button" id="menuButton">☰</button>
+    </div>
+
+</nav>
+</header>
+
+
+<!-- HERO -->
+
+<main>
+
+<section class="hero container" id="home">
+
+    <div>
+
+        <div class="badge">
+            <span></span>
+            NEXT GENERATION ARTIFICIAL INTELLIGENCE
+        </div>
+
+        <h1>
+            Masa Depan Ada di Tanganmu dengan
+            <span class="gradient-text">Ilvi AI.</span>
+        </h1>
+
+        <p class="hero-description">
+            Temukan pengalaman teknologi yang lebih cerdas.
+            Ilvi AI membantu menghadirkan ide, kreativitas,
+            dan produktivitas dalam satu platform digital.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#pricing" class="btn btn-primary">
+                Jelajahi Sekarang ↗
+            </a>
+
+            <a href="#features" class="btn btn-outline">
+                Pelajari Fitur
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- AI PREVIEW -->
+
+    <div class="ai-container">
+
+        <div class="ai-card">
+
+            <div class="ai-header">
+
+                <div class="ai-icon">✦</div>
+
+                <div>
+                    <h3>Ilvi AI Assistant</h3>
+                    <p>Your Intelligent Digital Partner</p>
+                </div>
+
+                <span class="online">● Online</span>
+
+            </div>
+
+            <div class="message ai">
+                Halo! Selamat datang di Ilvi AI.
+                Aku siap membantu kamu menemukan ide
+                dan meningkatkan kreativitas.
+            </div>
+
+            <div class="message user">
+                Apa yang bisa kamu lakukan?
+            </div>
+
+            <div class="message ai">
+                Aku dapat membantu mengembangkan ide,
+                menyusun informasi, dan mendukung
+                berbagai aktivitas digital kamu.
+            </div>
+
+            <div class="ai-footer">
+                <span>✦ Ilvi Intelligence</span>
+                <span>System Active</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATISTIK -->
+
+<section class="container stats">
+
+    <div class="stat-card">
+        <h2>AI</h2>
+        <p>Artificial Intelligence</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>24/7</h2>
+        <p>Konsep Asisten Digital</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>∞</h2>
+        <p>Ruang untuk Berinovasi</p>
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="section features-section" id="features">
+
+<div class="container">
+
+    <div class="section-heading">
+
+        <span class="section-label">OUR FEATURES</span>
+
+        <h2>Teknologi yang Menginspirasi</h2>
+
+        <p>
+            Menghadirkan pengalaman digital modern
+            untuk membantu kamu berkembang.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Smart Technology</h3>
+            <p>
+                Konsep teknologi pintar yang dirancang
+                untuk membantu aktivitas digital
+                menjadi lebih praktis.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Data Protection</h3>
+            <p>
+                Mengutamakan kesadaran privasi
+                dan keamanan dalam penggunaan
+                teknologi digital.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🚀</div>
+            <h3>Future Innovation</h3>
+            <p>
+                Memberikan ruang untuk eksplorasi,
+                kreativitas, dan pengembangan
+                teknologi masa depan.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- PRICING -->
+
+<section class="section container" id="pricing">
+
+    <div class="section-heading">
+
+        <span class="section-label">OUR PRICING</span>
+
+        <h2>Pilih Pengalamanmu</h2>
+
+        <p>
+            Pilihan paket untuk berbagai kebutuhan
+            penggunaan teknologi.
+        </p>
+
+    </div>
+
+
+    <div class="pricing-grid">
+
+        <div class="price-card">
+
+            <h3>Starter</h3>
+
+            <p>Cocok untuk pemula.</p>
+
+            <div class="price">Gratis</div>
+
+            <ul>
+                <li>✓ Akses fitur dasar</li>
+                <li>✓ Tampilan AI Assistant</li>
+                <li>✓ Pengalaman digital</li>
+            </ul>
+
+            <a href="#contact" class="price-button">
+                Pilih Starter
+            </a>
+
+        </div>
+
+
+        <div class="price-card popular">
+
+            <span class="popular-label">POPULAR</span>
+
+            <h3>Professional</h3>
+
+            <p>Untuk produktivitas lebih.</p>
+
+            <div class="price">
+                Rp49.000
+                <small>/bulan</small>
+            </div>
+
+            <ul>
+                <li>✓ Semua fitur Starter</li>
+                <li>✓ Fitur tambahan</li>
+                <li>✓ Pengalaman premium</li>
+            </ul>
+
+            <a href="#contact" class="price-button">
+                Pilih Professional
+            </a>
+
+        </div>
+
+
+        <div class="price-card">
+
+            <h3>Enterprise</h3>
+
+            <p>Untuk kebutuhan bisnis.</p>
+
+            <div class="price">Custom</div>
+
+            <ul>
+                <li>✓ Solusi untuk tim</li>
+                <li>✓ Pengaturan khusus</li>
+                <li>✓ Dukungan bisnis</li>
+            </ul>
+
+            <a href="#contact" class="price-button">
+                Hubungi Kami
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="container">
+
+    <div class="cta">
+
+        <h2>Ready to Explore the Future?</h2>
+
+        <p>
+            Mulai perjalanan digitalmu bersama Ilvi AI.
+        </p>
+
+        <a href="https://www.instagram.com/ilvii_ryn/"
+           target="_blank"
+           class="btn">
+            Hubungi Ilvi ↗
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+<div class="container">
+
+    <div class="footer-grid">
+
+        <div>
+
+            <a href="#home" class="logo">
+                Ilvi<span>AI.</span>
+            </a>
+
+            <p class="footer-description">
+                Ilvi AI merupakan konsep platform
+                kecerdasan buatan dengan pengalaman
+                digital modern, kreatif, dan inovatif.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>Navigation</h3>
+
+            <a class="footer-link" href="#home">Beranda</a>
+            <a class="footer-link" href="#features">Fitur</a>
+            <a class="footer-link" href="#pricing">Harga</a>
+
+        </div>
+
+
+        <div>
+
+            <h3>Connect With Me</h3>
+
+            <a class="footer-link"
+               href="https://www.instagram.com/ilvii_ryn/"
+               target="_blank">
+               Instagram ↗
+            </a>
+
+            <a class="footer-link"
+               href="https://www.instagram.com/ilvii_ryn/"
+               target="_blank">
+               @ilvii_ryn
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+        © <span id="year"></span> Ilvi AI.
+        All Rights Reserved.
+    </div>
+
+</div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const menuButton = document.getElementById("menuButton");
+const navLinks = document.getElementById("navLinks");
+
+menuButton.addEventListener("click", function() {
+
+    navLinks.classList.toggle("show");
+
+    menuButton.textContent =
+        navLinks.classList.contains("show") ? "✕" : "☰";
+
+});
+
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        navLinks.classList.remove("show");
+        menuButton.textContent = "☰";
+
+    });
+
+});
+
+
+const themeButton = document.getElementById("themeButton");
+
+themeButton.addEventListener("click", function() {
+
+    document.body.classList.toggle("light");
+
+    if(document.body.classList.contains("light")) {
+
+        themeButton.textContent = "🌙";
+        localStorage.setItem("ilviTheme", "light");
+
+    } else {
+
+        themeButton.textContent = "☀️";
+        localStorage.setItem("ilviTheme", "dark");
+
+    }
+
+});
+
+
+if(localStorage.getItem("ilviTheme") === "light") {
+
+    document.body.classList.add("light");
+    themeButton.textContent = "🌙";
+
+}
+
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
